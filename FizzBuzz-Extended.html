@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FizzBuzz Extended</title>
+</head>
+<body>
+  <script>    
+    // Shared FizzBuzz logic
+function fizzBuzzValue(num) {
+  if (num % 15 === 0) return "FizzBuzz";
+  if (num % 3 === 0) return "Fizz";
+  if (num % 5 === 0) return "Buzz";
+  return num;
+}
+
+console.log("\n=== 1. Classic FOR Loop ===");
+
+for (let i = 1; i <= 50; i++) {
+  console.log(fizzBuzzValue(i));
+}
+
+console.log("\n=== 2. WHILE Loop ===");
+
+let count = 1;
+
+while (count <= 50) {
+  console.log(fizzBuzzValue(count));
+  count++;
+}
+
+console.log("\n=== 3. DO...WHILE Loop ===");
+
+let num = 1;
+
+do {
+  console.log(fizzBuzzValue(num));
+  num++;
+} while (num <= 50);
+
+console.log("\n=== 4. Ternary Operator ===");
+
+for (let i = 1; i <= 50; i++) {
+  console.log(
+    i % 15 === 0
+      ? "FizzBuzz"
+      : i % 3 === 0
+      ? "Fizz"
+      : i % 5 === 0
+      ? "Buzz"
+      : i
+  );
+}
+
+console.log("\n=== 5. FOR...OF with Array ===");
+
+const numbers = Array.from({ length: 50 }, (_, i) => i + 1);
+
+for (const value of numbers) {
+  console.log(fizzBuzzValue(value));
+}
+  </script>
+
+</body>
+</html>

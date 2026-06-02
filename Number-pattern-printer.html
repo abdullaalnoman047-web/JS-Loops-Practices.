@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Pattern Printer</title>
+</head>
+<body>
+  <script>
+  function printPatterns(n) {
+  const divider = "\n" + "-".repeat(30) + "\n";
+
+  // Pattern 1: Right Triangle of Numbers
+  console.log("Pattern 1: Right Triangle");
+  for (let i = 1; i <= n; i++) {
+    let row = "";
+    for (let j = 1; j <= i; j++) {
+      row += j;
+    }
+    console.log(row);
+  }
+
+  console.log(divider);
+
+  // Pattern 2: Left Triangle of Stars
+  console.log("Pattern 2: Left Triangle");
+  for (let i = 1; i <= n; i++) {
+    let row = " ".repeat(n - i) + "*".repeat(i);
+    console.log(row);
+  }
+
+  console.log(divider);
+
+  // Pattern 3: Star Pyramid (Centered)
+  console.log("Pattern 3: Pyramid");
+  for (let i = 1; i <= n; i++) {
+    let spaces = " ".repeat(n - i);
+    let stars = "*".repeat(2 * i - 1);
+    console.log(spaces + stars);
+  }
+
+  console.log(divider);
+
+  // Pattern 4: Inverted Triangle
+  console.log("Pattern 4: Inverted Triangle");
+  for (let i = n; i >= 1; i--) {
+    console.log("*".repeat(i));
+  }
+
+  console.log(divider);
+
+  // Pattern 5: Diamond
+  console.log("Pattern 5: Diamond");
+
+  // Upper half
+  for (let i = 1; i <= n; i++) {
+    let spaces = " ".repeat(n - i);
+    let stars = "*".repeat(2 * i - 1);
+    console.log(spaces + stars);
+  }
+
+  // Lower half
+  for (let i = n - 1; i >= 1; i--) {
+    let spaces = " ".repeat(n - i);
+    let stars = "*".repeat(2 * i - 1);
+    console.log(spaces + stars);
+  }
+}
+// Example
+printPatterns(5);
+  </script>
+</body>
+</html>

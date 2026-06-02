@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prime Number Finder</title>
+</head>
+<body>
+  
+  <script>
+
+// 1. PRIME CHECK FUNCTION
+function isPrime(n) {
+  if (n < 2) return false;
+
+  for (let i = 2; i * i <= n; i++) {
+    if (n % i === 0) {
+      return false; // not prime → exit early
+    }
+  }
+
+  return true;
+}
+
+console.log("=== PRIME NUMBER FINDER ===\n");
+//2. LIST ALL PRIMES FROM 1 TO 100
+const primesUpTo100 = [];
+
+for (let i = 1; i <= 100; i++) {
+  if (isPrime(i)) {
+    primesUpTo100.push(i);
+  }
+}
+
+console.log("Primes from 1 to 100:");
+console.log(primesUpTo100.join(", "));
+console.log("\n");
+
+//3. COUNT PRIMES BELOW 1000
+
+let primeCount = 0;
+
+for (let i = 1; i < 1000; i++) {
+  if (isPrime(i)) {
+    primeCount++;
+  }
+}
+
+console.log("Total primes below 1000:", primeCount);
+console.log("\n");
+
+//4. FIND LARGEST PRIME BELOW 500
+
+let largestPrime = 0;
+
+for (let i = 1; i < 500; i++) {
+  if (isPrime(i)) {
+    largestPrime = i; // keeps updating to latest prime
+  }
+}
+
+console.log("Largest prime below 500:", largestPrime);
+console.log("\n");
+
+//SUMMARY OUTPUT
+
+console.log("SUMMARY:");
+console.log("- Primes up to 100 computed");
+console.log("- Count of primes below 1000 computed");
+console.log("- Largest prime below 500 found"); 
+
+  </script>
+</body>
+</html>

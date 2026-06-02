@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hollow Square</title>
+</head>
+<body>
+  
+<script>
+  let size = 5; // Size of the square
+
+  for (let i = 1; i <= size; i++) {
+    let row = '';
+    for (let j = 1; j <= size; j++) {
+      if (i === 1 || i === size || j === 1 || j === size) {
+        row += '* '; // Add a star for the borders
+      } else {
+        row += '  '; // Add spaces for the hollow part
+      }
+    }
+    console.log(row);
+  }
+</script>
+
+</body>
+</html>

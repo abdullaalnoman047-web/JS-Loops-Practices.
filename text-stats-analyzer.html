@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Stats Analyzer</title>
+</head>
+<body>
+  
+<script>
+
+// Hardcoded input string
+const text = "javascript is simple and powerful language";
+
+// Counters
+let vowels = 0;
+let consonants = 0;
+let spaces = 0;
+
+// Frequency tracker (using plain object-like variables)
+const freq = {};
+
+// Helper function: check vowel
+function isVowel(char) {
+  return (
+    char === "a" ||
+    char === "e" ||
+    char === "i" ||
+    char === "o" ||
+    char === "u"
+  );
+}
+
+// Traverse string using loop
+for (let i = 0; i < text.length; i++) {
+  const char = text[i];
+
+  // Count space
+  if (char === " ") {
+    spaces++;
+  } else {
+    // Convert to lowercase for uniformity
+    const lowerChar = char.toLowerCase();
+
+    // Check vowel or consonant
+    if (isVowel(lowerChar)) {
+      vowels++;
+    } else if (lowerChar >= "a" && lowerChar <= "z") {
+      consonants++;
+    }
+  }
+
+  // Frequency count (ignore spaces)
+  if (char !== " ") {
+    if (freq[char]) {
+      freq[char]++;
+    } else {
+      freq[char] = 1;
+    }
+  }
+}
+
+
+//FIND MOST FREQUENT CHARACTER
+
+let maxChar = "";
+let maxCount = 0;
+
+for (let key in freq) {
+  if (freq[key] > maxCount) {
+    maxCount = freq[key];
+    maxChar = key;
+  }
+}
+
+
+
+ //SUMMARY REPORT
+
+
+console.log("=== TEXT STATS ANALYZER ===\n");
+console.log("Input:", text);
+console.log("\n--- Results ---");
+console.log("Vowels:", vowels);
+console.log("Consonants:", consonants);
+console.log("Spaces:", spaces);
+console.log("Most Frequent Character:", '${maxChar}');
+console.log("Appears:", maxCount, "times");
+</script>
+
+</body>
+</html>

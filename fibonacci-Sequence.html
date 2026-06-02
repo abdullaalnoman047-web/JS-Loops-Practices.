@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fibonacci Sequence</title>
+</head>
+<body>
+  
+<script>
+  let a = 0, b = 1, nextTerm;
+  console.log(a);
+  console.log(b);
+  
+  for (let i = 1; i <= 10; i++) {
+    nextTerm = a + b;
+    console.log(nextTerm);
+    a = b;
+    b = nextTerm;
+  }
+</script>
+
+</body>
+</html>
